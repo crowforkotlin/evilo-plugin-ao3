@@ -1,0 +1,155 @@
+{
+    "schemaVersion": 1,
+    "inputFile": "evilo-plugin-ao3-root-evilo-plugin-ao3.wasm",
+    "inputSha256": "e8371a3eda6b260ce34c28718aa64d165575b9165c6630ff18786ae820b84aff",
+    "runtimeContract": {
+        "executionModel": "CORE_WASM",
+        "invocationProtocol": "WASMLINE_SERVICE",
+        "exportName": null,
+        "contractMetadata": {},
+        "rawAbi": null
+    },
+    "resolvedProfiles": [
+        {
+            "id": "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b",
+            "artifactBackend": "PULLEY",
+            "wasmtimeVersion": "50.0.1",
+            "wasmtimeDistributionVersion": "50.0.1.1",
+            "wasmtimeSourceRevision": "7d3ff703570ad0b434d3a446d99dbd092fd137d0",
+            "serializedArtifactFormatIdentity": "wasmtime-module-version-strategy-v1",
+            "compileProfileSchemaVersion": 1,
+            "engineConfigurationProfile": "wasmline-aot-v1;component-model=y;collector=drc;gc=y;gc-support=y;reference-types=y;function-references=y;exceptions=y;threads=n;simd=n;relaxed-simd=n;concurrency-support=y;max-wasm-stack=524288;memory-guard-size=0;signals-based-traps=n;opt-level=0;cranelift-debug-verifier=n",
+            "introducedInWasmlineVersion": "1.0.0-beta1"
+        }
+    ],
+    "requestedTargets": [
+        "pulley32",
+        "pulley64"
+    ],
+    "compiledOutputs": [
+        {
+            "requestedTarget": "pulley32",
+            "normalizedTarget": "pulley32",
+            "format": "PWASM",
+            "artifactBackend": "PULLEY",
+            "aotCompatibilityProfileId": "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b",
+            "operatingSystem": null,
+            "architecture": "pulley32",
+            "pointerWidth": 32,
+            "cpuFeatureProfile": null,
+            "sha256": "63795571b1b7270aca0b4b5c5dde4fa639d91c464e558a0420aac439a7635323",
+            "sizeBytes": 21077464,
+            "contentRelativePath": "artifacts/sha256/63/63795571b1b7270aca0b4b5c5dde4fa639d91c464e558a0420aac439a7635323.pwasm"
+        },
+        {
+            "requestedTarget": "pulley64",
+            "normalizedTarget": "pulley64",
+            "format": "PWASM",
+            "artifactBackend": "PULLEY",
+            "aotCompatibilityProfileId": "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b",
+            "operatingSystem": null,
+            "architecture": "pulley64",
+            "pointerWidth": 64,
+            "cpuFeatureProfile": null,
+            "sha256": "7c68410266d8d622b3fa4d50c6ab8d102513ea82e2336c92a3a96a267c794116",
+            "sizeBytes": 19701176,
+            "contentRelativePath": "artifacts/sha256/7c/7c68410266d8d622b3fa4d50c6ab8d102513ea82e2336c92a3a96a267c794116.pwasm"
+        },
+        {
+            "requestedTarget": "wasm32",
+            "normalizedTarget": "wasm32",
+            "format": "RAW_WASM",
+            "artifactBackend": null,
+            "aotCompatibilityProfileId": null,
+            "operatingSystem": null,
+            "architecture": "wasm32",
+            "pointerWidth": 32,
+            "cpuFeatureProfile": null,
+            "sha256": "e8371a3eda6b260ce34c28718aa64d165575b9165c6630ff18786ae820b84aff",
+            "sizeBytes": 561555,
+            "contentRelativePath": "artifacts/sha256/e8/e8371a3eda6b260ce34c28718aa64d165575b9165c6630ff18786ae820b84aff.wasm"
+        }
+    ],
+    "compilerProvenance": [
+        {
+            "profileId": "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b",
+            "artifactBackend": "PULLEY",
+            "wasmtimeVersion": "50.0.1",
+            "wasmtimeDistributionVersion": "50.0.1.1",
+            "buildHost": "x86_64-linux",
+            "compilerArchiveSha256": "2f6d2a592516886c993f8f3e7863457ebbd1d084dc7700d5bc57706d65d32ace",
+            "compilerExecutableSha256": "537ec3198501b2d92ab25398dfd75f179db7516de1ade7f1c541f53473e1c0d4"
+        }
+    ],
+    "compileOptions": {
+        "schemaVersion": 1,
+        "componentModel": true,
+        "collector": "drc",
+        "gc": true,
+        "gcSupport": true,
+        "referenceTypes": true,
+        "functionReferences": true,
+        "exceptions": true,
+        "threads": false,
+        "simd": false,
+        "relaxedSimd": false,
+        "concurrencySupport": true,
+        "maxWasmStack": 524288,
+        "memoryGuardSize": 0,
+        "signalsBasedTraps": false,
+        "optimizationLevel": 0,
+        "craneliftDebugVerifier": false
+    },
+    "artifactTargets": [
+        {
+            "format": "PWASM",
+            "operatingSystem": null,
+            "architecture": "pulley32",
+            "pointerWidth": 32,
+            "cpuFeatureProfile": null,
+            "variants": [
+                {
+                    "aotCompatibilityProfileIds": [
+                        "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b"
+                    ],
+                    "sha256": "63795571b1b7270aca0b4b5c5dde4fa639d91c464e558a0420aac439a7635323",
+                    "sizeBytes": 21077464
+                }
+            ]
+        },
+        {
+            "format": "PWASM",
+            "operatingSystem": null,
+            "architecture": "pulley64",
+            "pointerWidth": 64,
+            "cpuFeatureProfile": null,
+            "variants": [
+                {
+                    "aotCompatibilityProfileIds": [
+                        "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b"
+                    ],
+                    "sha256": "7c68410266d8d622b3fa4d50c6ab8d102513ea82e2336c92a3a96a267c794116",
+                    "sizeBytes": 19701176
+                }
+            ]
+        },
+        {
+            "format": "RAW_WASM",
+            "operatingSystem": null,
+            "architecture": "wasm32",
+            "pointerWidth": 32,
+            "cpuFeatureProfile": null,
+            "variants": [
+                {
+                    "aotCompatibilityProfileIds": [],
+                    "sha256": "e8371a3eda6b260ce34c28718aa64d165575b9165c6630ff18786ae820b84aff",
+                    "sizeBytes": 561555
+                }
+            ]
+        }
+    ],
+    "aotCompatibilitySelector": "generations",
+    "selectedAotGenerations": [
+        1
+    ]
+}

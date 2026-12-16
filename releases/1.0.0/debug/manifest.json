@@ -1,0 +1,80 @@
+{
+    "pluginId": "crow.evilo.source.ao3",
+    "version": "1.0.0",
+    "versionCode": 1,
+    "displayName": "Archive of Our Own (AO3)",
+    "author": null,
+    "description": null,
+    "iconUrl": null,
+    "homePageUrl": null,
+    "buildTimestamp": 0,
+    "metadata": {
+        "evilo.descriptor": "{\"id\":\"crow.evilo.source.ao3\",\"name\":\"Archive of Our Own (AO3)\",\"version\":\"1.0.0\",\"versionCode\":1,\"protocol\":{\"optionalCapabilities\":[\"configuration.filters.v1\",\"storage.kv.v1\",\"http.transport-failure.v1\",\"media.library.v1\"]},\"configuration\":{\"groups\":[{\"id\":\"search\",\"label\":{\"fallback\":\"Work Filters\"},\"fields\":[{\"id\":\"sort\",\"label\":{\"fallback\":\"Sort By\"},\"scope\":\"PROVIDER\",\"control\":\"CHOICE\",\"options\":[{\"id\":\"revised-at\",\"label\":{\"fallback\":\"Date Updated\"}},{\"id\":\"kudos-count\",\"label\":{\"fallback\":\"Kudos\"}},{\"id\":\"hits\",\"label\":{\"fallback\":\"Hits\"}},{\"id\":\"bookmarks-count\",\"label\":{\"fallback\":\"Bookmarks\"}},{\"id\":\"word-count\",\"label\":{\"fallback\":\"Word Count\"}},{\"id\":\"created-at\",\"label\":{\"fallback\":\"Date Posted\"}}]},{\"id\":\"rating\",\"label\":{\"fallback\":\"Rating\"},\"scope\":\"PROVIDER\",\"control\":\"CHOICE\",\"options\":[{\"id\":\"general\",\"label\":{\"fallback\":\"General Audiences\"}},{\"id\":\"teen\",\"label\":{\"fallback\":\"Teen And Up Audiences\"}},{\"id\":\"mature\",\"label\":{\"fallback\":\"Mature\"}},{\"id\":\"explicit\",\"label\":{\"fallback\":\"Explicit\"}},{\"id\":\"not-rated\",\"label\":{\"fallback\":\"Not Rated\"}}]},{\"id\":\"language\",\"label\":{\"fallback\":\"Language\"},\"scope\":\"PROVIDER\",\"control\":\"CHOICE\",\"options\":[{\"id\":\"en\",\"label\":{\"fallback\":\"English\"}},{\"id\":\"zh\",\"label\":{\"fallback\":\"\\u4e2d\\u6587\"}},{\"id\":\"ja\",\"label\":{\"fallback\":\"\\u65e5\\u672c\\u8a9e\"}},{\"id\":\"ko\",\"label\":{\"fallback\":\"\\ud55c\\uad6d\\uc5b4\"}},{\"id\":\"es\",\"label\":{\"fallback\":\"Espa\\u00f1ol\"}},{\"id\":\"fr\",\"label\":{\"fallback\":\"Fran\\u00e7ais\"}},{\"id\":\"ru\",\"label\":{\"fallback\":\"\\u0420\\u0443\\u0441\\u0441\\u043a\\u0438\\u0439\"}}]},{\"id\":\"complete\",\"label\":{\"fallback\":\"Complete Works Only\"},\"scope\":\"PROVIDER\",\"control\":\"TOGGLE\"}]}]},\"kinds\":[\"novel\"],\"languages\":[\"en\",\"zh\",\"ja\"]}",
+        "evilo.sourceArchiveSha256": "ba588a079365e57d2b440070f39f77ee2e20f2f568cbcb4ec463374f6db243e0",
+        "evilo.sourceRevision": "fcf547a3d2db3cc169558eb73d927a48643a227d"
+    },
+    "runtimeContract": {
+        "executionModel": "CORE_WASM",
+        "invocationProtocol": "WASMLINE_SERVICE",
+        "exportName": null,
+        "contractMetadata": {},
+        "rawAbi": null
+    },
+    "aotCompatibilityProfiles": [
+        {
+            "id": "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b",
+            "artifactBackend": "PULLEY",
+            "wasmtimeVersion": "50.0.1",
+            "wasmtimeDistributionVersion": "50.0.1.1",
+            "compileProfileSchemaVersion": 1
+        }
+    ],
+    "artifactTargets": [
+        {
+            "format": "PWASM",
+            "operatingSystem": null,
+            "architecture": "pulley32",
+            "pointerWidth": 32,
+            "cpuFeatureProfile": null,
+            "variants": [
+                {
+                    "aotCompatibilityProfileIds": [
+                        "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b"
+                    ],
+                    "sha256": "63795571b1b7270aca0b4b5c5dde4fa639d91c464e558a0420aac439a7635323",
+                    "sizeBytes": 21077464
+                }
+            ]
+        },
+        {
+            "format": "PWASM",
+            "operatingSystem": null,
+            "architecture": "pulley64",
+            "pointerWidth": 64,
+            "cpuFeatureProfile": null,
+            "variants": [
+                {
+                    "aotCompatibilityProfileIds": [
+                        "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b"
+                    ],
+                    "sha256": "7c68410266d8d622b3fa4d50c6ab8d102513ea82e2336c92a3a96a267c794116",
+                    "sizeBytes": 19701176
+                }
+            ]
+        },
+        {
+            "format": "RAW_WASM",
+            "operatingSystem": null,
+            "architecture": "wasm32",
+            "pointerWidth": 32,
+            "cpuFeatureProfile": null,
+            "variants": [
+                {
+                    "aotCompatibilityProfileIds": [],
+                    "sha256": "e8371a3eda6b260ce34c28718aa64d165575b9165c6630ff18786ae820b84aff",
+                    "sizeBytes": 561555
+                }
+            ]
+        }
+    ]
+}

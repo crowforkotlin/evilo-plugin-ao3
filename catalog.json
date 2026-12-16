@@ -1,0 +1,51 @@
+{
+    "name": "Archive of Our Own (AO3) plugins",
+    "plugins": [
+        {
+            "authors": [
+                "crowforkotlin"
+            ],
+            "overseas": true,
+            "nsfw": true,
+            "description": "Archive of Our Own (AO3) novel reader plugin for evilo. Supports browsing recent works, full-text and tag search with sort/rating/language/completion filters, rich work metadata, multi-chapter navigation, author notes, and automatic mirror failover.",
+            "createdAt": "2026-12-17",
+            "id": "crow.evilo.source.ao3",
+            "name": "Archive of Our Own (AO3)",
+            "kinds": [
+                "novel"
+            ],
+            "languages": [
+                "en",
+                "zh",
+                "ja"
+            ],
+            "protocol": {
+                "optionalCapabilities": [
+                    "configuration.filters.v1",
+                    "storage.kv.v1",
+                    "http.transport-failure.v1",
+                    "media.library.v1"
+                ]
+            },
+            "sourceUrl": "https://github.com/crowforkotlin/evilo-plugin-ao3",
+            "iconUrl": "https://raw.githubusercontent.com/crowforkotlin/evilo-plugin-ao3/main/releases/1.0.0/icon.png",
+            "availableVersions": [
+                {
+                    "version": "1.0.0",
+                    "versionCode": 1,
+                    "manifestUrl": "https://raw.githubusercontent.com/crowforkotlin/evilo-plugin-ao3/main/releases/1.0.0/manifest.wlm",
+                    "sourceRevision": "fcf547a3d2db3cc169558eb73d927a48643a227d",
+                    "sourceArchiveUrl": "https://raw.githubusercontent.com/crowforkotlin/evilo-plugin-ao3/main/releases/1.0.0/crow.evilo.source.ao3-1.0.0-sources.zip",
+                    "sourceArchiveSha256": "ba588a079365e57d2b440070f39f77ee2e20f2f568cbcb4ec463374f6db243e0",
+                    "publishedAt": "2026-12-17T00:00:00Z",
+                    "signing": {
+                        "algorithm": "Ed25519",
+                        "keyId": "ao3-publisher-v1",
+                        "publicKeyHex": "0973f8d01df767d921e4b59b5602bb047b3c72b2c2dc8eaca3a0095be4287a84"
+                    },
+                    "manifestSha256": "737b24937aeff91cabc4edf04c4925cdba89de36052168645a8ed5d00bfd4469"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "schemaVersion": 1,
+    "artifacts": [
+        {
+            "wasmtimeVersion": "50.0.1",
+            "artifactBackend": "PULLEY",
+            "aotCompatibilityProfileId": "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b",
+            "requestedTarget": "pulley32",
+            "normalizedTarget": "pulley32",
+            "format": "PWASM",
+            "sha256": "63795571b1b7270aca0b4b5c5dde4fa639d91c464e558a0420aac439a7635323",
+            "sizeBytes": 21077464,
+            "contentRelativePath": "artifacts/sha256/63/63795571b1b7270aca0b4b5c5dde4fa639d91c464e558a0420aac439a7635323.pwasm"
+        },
+        {
+            "wasmtimeVersion": "50.0.1",
+            "artifactBackend": "PULLEY",
+            "aotCompatibilityProfileId": "sha256:ac41aed97d6a1b15d2ccbc63670e06f888c6af100b3cad1ad55db4951e6ee08b",
+            "requestedTarget": "pulley64",
+            "normalizedTarget": "pulley64",
+            "format": "PWASM",
+            "sha256": "7c68410266d8d622b3fa4d50c6ab8d102513ea82e2336c92a3a96a267c794116",
+            "sizeBytes": 19701176,
+            "contentRelativePath": "artifacts/sha256/7c/7c68410266d8d622b3fa4d50c6ab8d102513ea82e2336c92a3a96a267c794116.pwasm"
+        },
+        {
+            "wasmtimeVersion": null,
+            "artifactBackend": null,
+            "aotCompatibilityProfileId": null,
+            "requestedTarget": "wasm32",
+            "normalizedTarget": "wasm32",
+            "format": "RAW_WASM",
+            "sha256": "e8371a3eda6b260ce34c28718aa64d165575b9165c6630ff18786ae820b84aff",
+            "sizeBytes": 561555,
+            "contentRelativePath": "artifacts/sha256/e8/e8371a3eda6b260ce34c28718aa64d165575b9165c6630ff18786ae820b84aff.wasm"
+        }
+    ]
+}
