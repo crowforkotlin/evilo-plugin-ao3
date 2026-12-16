@@ -1,0 +1,91 @@
+{
+  "descriptor": {
+    "id": "crow.evilo.source.ao3",
+    "name": "Archive of Our Own (AO3)",
+    "version": "1.0.0",
+    "versionCode": 1,
+    "protocol": {
+      "optionalCapabilities": [
+        "configuration.filters.v1",
+        "storage.kv.v1",
+        "http.transport-failure.v1",
+        "media.library.v1"
+      ]
+    },
+    "configuration": {
+      "groups": [
+        {
+          "id": "search",
+          "label": { "fallback": "Work Filters" },
+          "fields": [
+            {
+              "id": "sort",
+              "label": { "fallback": "Sort By" },
+              "scope": "PROVIDER",
+              "control": "CHOICE",
+              "options": [
+                { "id": "revised-at", "label": { "fallback": "Date Updated" } },
+                { "id": "kudos-count", "label": { "fallback": "Kudos" } },
+                { "id": "hits", "label": { "fallback": "Hits" } },
+                { "id": "bookmarks-count", "label": { "fallback": "Bookmarks" } },
+                { "id": "word-count", "label": { "fallback": "Word Count" } },
+                { "id": "created-at", "label": { "fallback": "Date Posted" } }
+              ]
+            },
+            {
+              "id": "rating",
+              "label": { "fallback": "Rating" },
+              "scope": "PROVIDER",
+              "control": "CHOICE",
+              "options": [
+                { "id": "general", "label": { "fallback": "General Audiences" } },
+                { "id": "teen", "label": { "fallback": "Teen And Up Audiences" } },
+                { "id": "mature", "label": { "fallback": "Mature" } },
+                { "id": "explicit", "label": { "fallback": "Explicit" } },
+                { "id": "not-rated", "label": { "fallback": "Not Rated" } }
+              ]
+            },
+            {
+              "id": "language",
+              "label": { "fallback": "Language" },
+              "scope": "PROVIDER",
+              "control": "CHOICE",
+              "options": [
+                { "id": "en", "label": { "fallback": "English" } },
+                { "id": "zh", "label": { "fallback": "中文" } },
+                { "id": "ja", "label": { "fallback": "日本語" } },
+                { "id": "ko", "label": { "fallback": "한국어" } },
+                { "id": "es", "label": { "fallback": "Español" } },
+                { "id": "fr", "label": { "fallback": "Français" } },
+                { "id": "ru", "label": { "fallback": "Русский" } }
+              ]
+            },
+            {
+              "id": "complete",
+              "label": { "fallback": "Complete Works Only" },
+              "scope": "PROVIDER",
+              "control": "TOGGLE"
+            }
+          ]
+        }
+      ]
+    },
+    "kinds": [
+      "novel"
+    ],
+    "languages": [
+      "en",
+      "zh",
+      "ja"
+    ]
+  },
+  "catalog": {
+    "authors": [
+      "crowforkotlin"
+    ],
+    "overseas": true,
+    "nsfw": true,
+    "description": "Archive of Our Own (AO3) novel reader plugin for evilo. Supports browsing recent works, full-text and tag search with sort/rating/language/completion filters, rich work metadata, multi-chapter navigation, author notes, and automatic mirror failover.",
+    "createdAt": "2026-12-17"
+  }
+}
