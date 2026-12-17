@@ -77,7 +77,10 @@
       "en",
       "zh",
       "ja"
-    ]
+    ],
+    "extensions": {
+      "evilo.catalog.coverless": "true"
+    }
   },
   "catalog": {
     "authors": [

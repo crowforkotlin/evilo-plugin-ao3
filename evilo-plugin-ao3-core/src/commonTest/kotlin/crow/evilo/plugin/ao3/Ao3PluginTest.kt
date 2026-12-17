@@ -19,6 +19,7 @@ import crow.evilo.plugin.api.SourceResponse
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class Ao3PluginTest {
@@ -29,6 +30,7 @@ class Ao3PluginTest {
         versionCode = 1,
         kinds = setOf(MediaKind.NOVEL),
         languages = listOf("en", "zh", "ja"),
+        extensions = mapOf("evilo.catalog.coverless" to "true"),
         configuration = PluginConfiguration(
             groups = listOf(
                 PluginFilterGroup(
@@ -89,6 +91,13 @@ class Ao3PluginTest {
     }
 
     @Test
+    fun descriptorDeclaresCoverlessCatalog() {
+        val plugin = Ao3Plugin(descriptor())
+        val decoded = PluginJson.decodeFromString<PluginDescriptor>(plugin.describe())
+        assertEquals("true", decoded.extensions["evilo.catalog.coverless"])
+    }
+
+    @Test
     fun catalogSearchDetailsNavigateAndChapterReading() {
         val plugin = Ao3Plugin(descriptor())
 
@@ -105,9 +114,27 @@ class Ao3PluginTest {
         val first = items.first()
         assertEquals("123456", first.id.value)
         assertEquals("A Study in Starlight & Shadows", first.title)
+        assertNull(first.coverUrl)
         assertEquals(listOf("BakerStreetWriter"), first.authors)
+        assertTrue(first.tags.contains("Teen And Up Audiences"))
         assertTrue(first.tags.contains("Sherlock (TV)"))
+        assertTrue(first.tags.contains("Sherlock/John"))
+        assertTrue(first.tags.contains("Mystery"))
         assertTrue(first.description!!.contains("221B Baker Street"))
+        assertEquals("Teen And Up Audiences", first.extensions["ao3.rating"])
+        assertEquals("Complete", first.extensions["ao3.status"])
+        assertEquals("English", first.extensions["ao3.language"])
+        assertEquals("12,450", first.extensions["ao3.words"])
+        assertEquals("2/2", first.extensions["ao3.chapters"])
+        assertEquals("345", first.extensions["ao3.kudos"])
+        assertEquals("4,210", first.extensions["ao3.hits"])
+        assertEquals("16 Dec 2026", first.extensions["ao3.updated"])
+
+        val second = items[1]
+        assertNull(second.coverUrl)
+        assertEquals(listOf("Anonymous"), second.authors)
+        assertEquals("General Audiences", second.extensions["ao3.rating"])
+        assertEquals("In Progress", second.extensions["ao3.status"])
 
         val detailsStep = runOp(
             plugin,
@@ -119,6 +146,8 @@ class Ao3PluginTest {
         val detailed = detailsStep.result!!.details!!
         assertTrue(detailed.description!!.contains("Extended summary paragraph"))
         assertTrue(detailed.tags.contains("Teen And Up Audiences"))
+        assertEquals("Teen And Up Audiences", detailed.extensions["ao3.rating"])
+        assertEquals("Complete", detailed.extensions["ao3.status"])
         assertEquals("12,450", detailed.extensions["ao3.words"])
 
         val chaptersStep = runOp(
@@ -199,6 +228,10 @@ class Ao3PluginTest {
                     by <a rel="author" href="/users/BakerStreetWriter">BakerStreetWriter</a>
                   </h4>
                   <h5 class="fandoms heading"><a class="tag" href="/tags/Sherlock">Sherlock (TV)</a></h5>
+                  <ul class="required-tags">
+                    <li><a href="/help/symbols-key.html"><span class="rating-teen rating" title="Teen And Up Audiences"><span class="text">Teen And Up Audiences</span></span></a></li>
+                    <li><a href="/help/symbols-key.html"><span class="complete-yes iswip" title="Complete Work"><span class="text">Complete Work</span></span></a></li>
+                  </ul>
                   <p class="datetime">16 Dec 2026</p>
                 </div>
                 <ul class="tags commas">
@@ -218,6 +251,10 @@ class Ao3PluginTest {
                 <div class="header module">
                   <h4 class="heading"><a href="/works/789012">月光下的约定</a> by Anonymous</h4>
                   <h5 class="fandoms heading"><a class="tag" href="/tags/Original">Original Work</a></h5>
+                  <ul class="required-tags">
+                    <li><a href="/help/symbols-key.html"><span class="rating-general-audience rating" title="General Audiences"><span class="text">General Audiences</span></span></a></li>
+                    <li><a href="/help/symbols-key.html"><span class="complete-no iswip" title="Work in Progress"><span class="text">Work in Progress</span></span></a></li>
+                  </ul>
                 </div>
                 <blockquote class="userstuff summary"><p>一篇中文短篇小说。</p></blockquote>
               </li>

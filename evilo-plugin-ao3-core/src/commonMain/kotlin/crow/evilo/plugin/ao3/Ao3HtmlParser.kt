@@ -27,10 +27,12 @@ internal class Ao3HtmlParser(
             if (!seen.add(workId)) continue
             val title = extractWorkTitle(block, workId) ?: continue
             val authors = extractAuthors(block)
+            val rating = extractBlurbRating(block)
             val fandoms = extractAnchorTexts(block, """<h5[^>]*class="[^"]*fandoms[^"]*"[^>]*>(.*?)</h5>""")
-            val tags = (fandoms + extractWorkBlurbTags(block)).distinct().take(24)
+            val tags = (listOfNotNull(rating) + fandoms + extractWorkBlurbTags(block)).distinct().take(24)
             val summary = extractSummary(block)
             val stats = extractStats(block)
+            val status = extractBlurbStatus(block, stats["chapters"])
             val updated = extractFirstGroup(block, """<p[^>]*class="[^"]*datetime[^"]*"[^>]*>(.*?)</p>""")
                 ?.let(::stripHtmlInline)
                 ?.takeIf { it.isNotEmpty() }
@@ -41,6 +43,8 @@ internal class Ao3HtmlParser(
             if (metaLine.isNotEmpty()) descriptionParts += metaLine
 
             val extensions = mutableMapOf(AO3_ORIGIN_EXTENSION to origin)
+            rating?.let { extensions["ao3.rating"] = it }
+            status?.let { extensions["ao3.status"] = it }
             stats["language"]?.let { extensions["ao3.language"] = it }
             stats["words"]?.let { extensions["ao3.words"] = it }
             stats["chapters"]?.let { extensions["ao3.chapters"] = it }
@@ -105,6 +109,8 @@ internal class Ao3HtmlParser(
         val extensions = item.extensions.toMutableMap()
         extensions[AO3_ORIGIN_EXTENSION] = origin
         stats.forEach { (k, v) -> extensions["ao3.$k"] = v }
+        rating.firstOrNull()?.let { extensions["ao3.rating"] = it }
+        deriveStatusFromChapters(stats["chapters"])?.let { extensions["ao3.status"] = it }
         published?.let { extensions["ao3.published"] = it }
         updated?.let { extensions["ao3.updated"] = it }
 
@@ -241,11 +247,65 @@ internal class Ao3HtmlParser(
     }
 
     private fun extractWorkBlurbTags(block: String): List<String> {
-        val tagsUl = extractBalancedTag(block, "ul", """class="[^"]*tags[^"]*"""") ?: return emptyList()
+        val tagsUl = extractBalancedTag(block, "ul", """class="(?:[^"]*\s)?tags(?:\s[^"]*)?"""") ?: return emptyList()
         return TAG_LINK_REGEX.findAll(tagsUl)
             .map { stripHtmlInline(it.groupValues[1]) }
             .filter { it.isNotEmpty() }
             .toList()
+    }
+
+    private fun extractBlurbRating(block: String): String? {
+        val requiredTags = extractBalancedTag(block, "ul", """class="[^"]*required-tags[^"]*"""") ?: return null
+        return extractRequiredTagText(requiredTags, """\brating\b""")
+    }
+
+    private fun extractBlurbStatus(block: String, chapters: String?): String? {
+        val requiredTags = extractBalancedTag(block, "ul", """class="[^"]*required-tags[^"]*"""")
+        if (requiredTags != null) {
+            val openTag = REQUIRED_STATUS_OPEN_REGEX.find(requiredTags)?.value
+            if (openTag != null) {
+                if (openTag.contains("complete-yes", ignoreCase = true)) return "Complete"
+                if (openTag.contains("complete-no", ignoreCase = true)) return "In Progress"
+                val label = extractRequiredTagText(requiredTags, """(?:\biswip\b|\bcomplete-(?:yes|no)\b)""")
+                if (label != null) {
+                    return when {
+                        label.contains("complete", ignoreCase = true) -> "Complete"
+                        label.contains("progress", ignoreCase = true) -> "In Progress"
+                        else -> label
+                    }
+                }
+            }
+        }
+        return deriveStatusFromChapters(chapters)
+    }
+
+    private fun extractRequiredTagText(requiredTags: String, classTokenPattern: String): String? {
+        val attrPattern = """class="[^"]*$classTokenPattern[^"]*""""
+        val inner = extractBalancedTag(requiredTags, "span", attrPattern)
+            ?.let(::stripHtmlInline)
+            ?.takeIf { it.isNotEmpty() }
+        if (inner != null) return inner
+        val openTag = Regex("""<span\b[^>]*$attrPattern[^>]*>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+            .find(requiredTags)
+            ?.value
+            ?: return null
+        return TITLE_ATTR_REGEX.find(openTag)
+            ?.groupValues
+            ?.getOrNull(1)
+            ?.let(::decodeHtmlEntities)
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+    }
+
+    private fun deriveStatusFromChapters(chapters: String?): String? {
+        val raw = chapters?.trim()?.takeIf { '/' in it } ?: return null
+        val parts = raw.split('/', limit = 2)
+        val current = parts[0].replace(",", "").trim().toIntOrNull()
+        val totalRaw = parts[1].replace(",", "").trim()
+        if (totalRaw == "?") return "In Progress"
+        val total = totalRaw.toIntOrNull() ?: return null
+        if (current == null || total <= 0) return null
+        return if (current >= total) "Complete" else "In Progress"
     }
 
     private fun extractDdTags(metaBlock: String, ddClass: String): List<String> {
@@ -268,9 +328,10 @@ internal class Ao3HtmlParser(
     private fun extractStats(block: String): Map<String, String> {
         val stats = linkedMapOf<String, String>()
         for (key in listOf("language", "words", "chapters", "kudos", "bookmarks", "hits")) {
-            val value = extractFirstGroup(block, """<dd[^>]*class="[^"]*$key[^"]*"[^>]*>(.*?)</dd>""")
+            val raw = extractFirstGroup(block, """<dd[^>]*class="[^"]*$key[^"]*"[^>]*>(.*?)</dd>""")
                 ?.let(::stripHtmlInline)
                 ?.takeIf { it.isNotEmpty() }
+            val value = if (key == "chapters") raw?.replace(CHAPTER_SLASH_WHITESPACE, "/") else raw
             if (value != null) stats[key] = value
         }
         return stats
@@ -332,6 +393,8 @@ internal class Ao3HtmlParser(
         private val NEXT_PAGE_REGEX = Regex("""<li\b[^>]*class="[^"]*next[^"]*"[^>]*>\s*<a\b[^>]*rel="next"""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
         private val AUTHOR_LINK_REGEX = Regex("""<a\b[^>]*rel="author"[^>]*>(.*?)</a>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
         private val TAG_LINK_REGEX = Regex("""<a\b[^>]*class="[^"]*tag[^"]*"[^>]*>(.*?)</a>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+        private val REQUIRED_STATUS_OPEN_REGEX = Regex("""<span\b[^>]*class="[^"]*(?:\biswip\b|\bcomplete-(?:yes|no)\b)[^"]*"[^>]*>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+        private val TITLE_ATTR_REGEX = Regex("""\btitle="([^"]*)"""", RegexOption.IGNORE_CASE)
         private val ANY_ANCHOR_REGEX = Regex("""<a\b[^>]*>(.*?)</a>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
         private val CHAPTER_NAV_LINK_REGEX = Regex("""<a\b[^>]*href="[^"]*/works/[0-9]+/chapters/([0-9]+)"[^>]*>(.*?)</a>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
         private val LANDMARK_HEADING_REGEX = Regex("""<h3\b[^>]*class="[^"]*landmark\s+heading[^"]*"[^>]*>.*?</h3>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
@@ -342,6 +405,7 @@ internal class Ao3HtmlParser(
         private val ANY_TAG_REGEX = Regex("""<[^>]+>""")
         private val MULTI_BLANK_LINES = Regex("""\n{3,}""")
         private val INLINE_WHITESPACE = Regex("""[ \t\r\n]+""")
+        private val CHAPTER_SLASH_WHITESPACE = Regex("""\s*/\s*""")
         private val ENTITY_REGEX = Regex("""&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);""")
 
         internal fun stripHtmlInline(fragment: String): String {
